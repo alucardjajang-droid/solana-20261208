@@ -1,0 +1,5 @@
+Daily Solana AI Research Formula (07:00 UTC n8n/Python cron):
+1) INGEST: Pyth/Jupiter price+funding, Birdeye OHLCV, Helius+DefiLlama (TVL, DEX vol, whale flows, priority fees), X/LunarCrush sentiment.
+2) MODEL: LLM emits JSON {catalyst, bias, conf 0-1, invalidation}.
+3) SIGNAL VS NOISE: Drop <$1M 24h vol or 1-metric spikes; act only when >=2 fire: price >=8% + DEX vol >=2.5x 7d median, TVL >=10% or whale netflow >=$2M, sentiment z>=2.0, conf >=0.75.
+4) DEDUP & ROUTE: Redis token:signal:day (12h TTL); digest->Slack, >=2 signals->Telegram, depeg >1.5%/exploit->PagerDuty.
